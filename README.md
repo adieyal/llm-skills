@@ -24,6 +24,24 @@ Omit `--global` to install into the current project instead.
 - `business-module` — designs and audits Clean Architecture business modules.
 - `python-quality` — audits Python contracts, typing, exceptions, architecture, and tests.
 
+## Workflow gallery
+
+### Packets
+
+![Packets workflow](assets/images/packets.png)
+
+### Packet runner
+
+![Packet runner workflow](assets/images/packet-runner.png)
+
+### Business module
+
+![Business module workflow](assets/images/business-module.png)
+
+### Python quality
+
+![Python quality workflow](assets/images/python-quality.png)
+
 ## Conventions
 
 Skills follow the open Agent Skills standard: a folder named after the skill
