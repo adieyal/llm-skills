@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "packet-plan.schema.json",
+  "title": "Packet Plan v2",
+  "type": "object",
+  "required": ["schema_version", "plan", "acceptance_criteria", "non_goals", "packets", "integration", "execution", "completion"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "plan": {
+      "type": "object",
+      "required": ["id", "revision", "status", "objective", "created_at", "created_from_commit", "approved_base", "supersedes"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "revision": {"type": "integer", "minimum": 1},
+        "status": {"enum": ["proposed", "approved", "superseded"]},
+        "objective": {"type": "string", "minLength": 1},
+        "created_at": {"type": "string", "minLength": 1},
+        "created_from_commit": {"type": "string", "minLength": 1},
+        "approved_base": {"type": "string", "minLength": 1}
+      }
+    },
+    "acceptance_criteria": {"type": "array", "minItems": 1},
+    "non_goals": {"type": "array"},
+    "packets": {"type": "array", "minItems": 1},
+    "integration": {"type": "object", "required": ["mode", "final_gates"]},
+    "execution": {"type": "object", "required": ["max_parallel_agents", "commit_policy", "production_actions_authorized", "audit"]},
+    "completion": {"type": "object", "required": ["condition"]}
+  }
+}

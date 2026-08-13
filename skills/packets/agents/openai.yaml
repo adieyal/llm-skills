@@ -1,0 +1,8 @@
+interface:
+  display_name: "Packets"
+  short_description: "Compile approved packet manifests"
+  default_prompt: >-
+    Use $packets to compile this objective into a proposed packet manifest.
+
+policy:
+  allow_implicit_invocation: false

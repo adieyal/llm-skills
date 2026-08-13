@@ -1,0 +1,7 @@
+interface:
+  display_name: "Packet Runner"
+  short_description: "Plan, execute, and audit parallel work"
+  default_prompt: "Use $packet-runner to start a goal for this objective and execute its parallelizable work packets."
+
+policy:
+  allow_implicit_invocation: false
