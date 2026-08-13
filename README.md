@@ -45,9 +45,7 @@ drift review, not for a simple one-file edit.
 **Copy-paste prompt:**
 
 ```text
-Use $packets to create a proposed packet manifest for <objective>. The
-acceptance criteria are <criteria>; non-goals are <non-goals>. Inspect the
-repository’s ownership and validation rules first. Do not implement anything.
+Create a packet plan for this objective: <objective>.
 ```
 
 ### Packet runner
@@ -69,10 +67,7 @@ unbounded exploratory task.
 **Copy-paste prompt:**
 
 ```text
-Use $packet-runner to start and implement this goal: <objective>.
-Acceptance criteria: <criteria>. Non-goals: <non-goals>. Work in <repository
-or worktree>; compare against <base branch>. Do not commit or deploy. Use at
-most <number> repair iterations.
+Use the packet runner to implement this objective: <objective>.
 ```
 
 ### Business module
@@ -93,11 +88,7 @@ or ownership drift.
 **Copy-paste prompt:**
 
 ```text
-Use $business-module to <design | build | refactor | audit> the
-<capability-name> business module. Its responsibility is <business
-responsibility>; its callers are <callers>; its invariants are <invariants>.
-Keep framework and infrastructure concerns outside the module and report the
-public facade, ports, and required tests.
+Use the business-module skill to design <capability-name>.
 ```
 
 ### Python quality
@@ -119,11 +110,7 @@ runtime and maintenance risk.
 **Copy-paste prompt:**
 
 ```text
-Use $python-quality to review <paths or changed files>. Findings only; do not
-edit code. Check boundary types, external-input coercion, exception semantics,
-deterministic ordering, architectural ownership, and whether tests prove
-observable behavior. Report severity-ranked findings with exact file:line
-locations, fixes, tests, commands run, and residual risks.
+Audit these changes using the python-quality skill.
 ```
 
 ## Conventions
