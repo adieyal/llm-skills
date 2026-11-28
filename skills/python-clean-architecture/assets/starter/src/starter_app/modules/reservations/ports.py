@@ -1,0 +1,6 @@
+import typing as _typing
+
+
+class Stock(_typing.Protocol):
+    def available(self) -> int: ...
+    def save_available(self, units: int) -> None: ...

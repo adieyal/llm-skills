@@ -1,0 +1,44 @@
+[importlinter]
+root_package = starter_app
+include_external_packages = True
+
+[importlinter:contract:layers]
+name = Business dependencies point inward
+type = layers
+containers =
+    starter_app.modules.*
+layers =
+    (facade)
+    (application)
+    (domain) | (ports)
+    (contracts)
+
+[importlinter:contract:outer_boundaries]
+name = Business modules are independent of the outer layers
+type = forbidden
+source_modules =
+    starter_app.modules
+forbidden_modules =
+    starter_app.delivery
+    starter_app.persistence
+    starter_app.composition
+
+[importlinter:contract:reservation_internals]
+name = Reservation internals stay within the capability
+type = protected
+protected_modules =
+    starter_app.modules.reservations.facade
+    starter_app.modules.reservations.application
+    starter_app.modules.reservations.domain
+    starter_app.modules.reservations.contracts
+allowed_importers =
+    starter_app.modules.reservations
+
+[importlinter:contract:reservation_ports]
+name = Only the capability and its adapters import reservation ports
+type = protected
+protected_modules =
+    starter_app.modules.reservations.ports
+allowed_importers =
+    starter_app.modules.reservations
+    starter_app.persistence
