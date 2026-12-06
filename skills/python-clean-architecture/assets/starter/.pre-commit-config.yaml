@@ -1,9 +1,0 @@
-repos:
-  - repo: local
-    hooks:
-      - id: architecture
-        name: Check Python architecture
-        entry: python scripts/check_architecture.py
-        language: system
-        pass_filenames: false
-        always_run: true
