@@ -25,6 +25,7 @@ Omit `--global` to install into the current project instead.
 - `python-quality` — audits Python contracts, typing, exceptions, architecture, and tests.
 - `python-clean-architecture` — designs, builds and audits Python backends to the [cleancut](https://github.com/adieyal/cleancut) clean-architecture standard.
 - `assumption-audit` — finds code that relies on unstated business assumptions and reports only failures it can prove.
+- `samwise-gardening`, `samwise-offer`, `samwise-setup` — Samwise, a codebase gardener: a weekly read-only offer, and on a yes a pass that turns each repeated mistake into a rule (a [cleancut](https://github.com/adieyal/cleancut) rule where it applies to any Python service). Settings live in `~/.config/samwise/config.toml`.
 
 ## Workflow gallery
 
