@@ -21,9 +21,9 @@ Omit `--global` to install into the current project instead.
 
 - `packets` — produces approved, independently verifiable work-packet manifests.
 - `packet-runner` — executes approved work-packet manifests.
-- `business-module` — designs and audits Clean Architecture business modules.
+- `business-module` — designs and audits Clean Architecture business modules. Superseded by `python-clean-architecture`.
 - `python-quality` — audits Python contracts, typing, exceptions, architecture, and tests.
-- `python-clean-architecture` — bootstraps Python projects with capability modules, architecture checks, and a compliance checklist.
+- `python-clean-architecture` — designs, builds and audits Python backends to the [cleancut](https://github.com/adieyal/cleancut) clean-architecture standard.
 - `assumption-audit` — finds code that relies on unstated business assumptions and reports only failures it can prove.
 
 ## Workflow gallery

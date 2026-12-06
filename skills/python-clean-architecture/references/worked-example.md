@@ -1,26 +1,25 @@
-# Reservation example
+# Worked example
 
-Starting stock is 5. A request for 2 updates stock to 3 and returns
-`ReservationResult(remaining=3)`. A request for 6 raises
-`ReservationRejected` and leaves stock at 5.
+The starter that `cleancut init` creates is the reference. Starting stock is 5. Reserving 2 leaves 3 and returns `Reservation(reserved=2, remaining=3)`. Reserving 6 raises `ReservationError` with code `not_enough_stock` and leaves stock at 5.
 
-| Step | Owner | Responsibility |
+| Step | File | Does |
 |---|---|---|
-| Parse two integers and present the outcome | `delivery/cli.py` | Map input and output at the boundary |
-| Construct the facade with its stock adapter | `composition.py` | Constructor wiring |
-| Receive the request | `modules/reservations/facade.py` | Delegate to the application workflow |
-| Read, decide, and write | `modules/reservations/application.py` | Read through `Stock`, ask the domain for the new balance, and persist success |
-| Validate quantity and calculate remaining stock | `modules/reservations/domain.py` | Apply the rule using values |
-| Store remaining stock | `persistence/stock.py` | Implement the capability's `Stock` port |
+| Parse two integers, get the facade from `container()`, print the result, map the error to exit status 1 | `delivery/cli.py` | Delivery |
+| Bind the adapters and the facade in an `injector` Module; `container()` returns the Injector | `composition.py` | Composition |
+| Take the request and delegate | `modules/reservations/facade.py` | Facade |
+| Open the unit of work, read, ask the domain, save, return a DTO; translate refusals | `modules/reservations/application/use_cases.py` | Use case |
+| Refuse non-positive or excessive requests; compute what remains | `modules/reservations/domain.py` | Domain |
+| Declare `Stock` and `UnitOfWork` | `modules/reservations/application/ports.py` | Ports |
+| Store the count; serialise reservations with a lock | `persistence/stock.py` | Adapters |
 
-The package root exposes the facade, result, and error. The adapter imports
-`Stock` from the capability's `ports.py`.
+Tests prove each layer once: the domain with plain values, the use case with fakes that share an event log (`begin, read, save 3, commit`), and the adapters with 80 competing threads for 50 units.
 
-The starter is a single-process CLI using in-memory state. If the workflow
-moves to a shared store, define an atomic update or a unit-of-work port with the
-isolation or locking needed by the invariant. The application must own that
-scope. Add an adapter test with competing requests or a failing write, using
-the store's real transaction behavior.
+## Growing it
 
-Test the domain with values, the public workflow with a fake port, and the
-adapter through its contract. Check that rejection leaves state unchanged.
+**A notification after a reservation.** Add a `Notifier` port, an adapter in `integrations/<provider>/notifier.py` that takes its URL and timeout in its constructor, and add a `@provider` for it in the module's composition `Module`. The use case calls `notifier.reserved(...)` after the `with` block, so a failed commit sends nothing.
+
+**Another module that needs stock.** An `orders` module whose use case must reserve stock imports `Reservations` from `modules.reservations` (the root) and receives the facade through its constructor. The use case in `orders` owns the order decision; `reservations` keeps owning the stock rule.
+
+**A real database.** Replace `InMemoryStock` and `LockingUnitOfWork` with adapters in `persistence/sql/`. `atomic()` opens the transaction, and `available()` reads with a row lock inside it. The composition `Module` picks them from configuration. Nothing inside `modules/` changes.
+
+**Several workspaces.** Add `workspace_id` to the facade method, the use case and every port method, and filter every query by it. Test that one workspace never reads another's stock.
