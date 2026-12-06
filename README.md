@@ -24,6 +24,7 @@ Omit `--global` to install into the current project instead.
 - `business-module` — designs and audits Clean Architecture business modules.
 - `python-quality` — audits Python contracts, typing, exceptions, architecture, and tests.
 - `python-clean-architecture` — bootstraps Python projects with capability modules, architecture checks, and a compliance checklist.
+- `assumption-audit` — finds code that relies on unstated business assumptions and reports only failures it can prove.
 
 ## Workflow gallery
 
